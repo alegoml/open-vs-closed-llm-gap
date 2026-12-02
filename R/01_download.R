@@ -1,6 +1,6 @@
 # Download the data from Epoch AI into the data/raw folder to use it in the analysis.
 # Source: Epoch AI (https://epoch.ai/data), licence CC-BY 4.0.
-# date in the file name. The rest of the analysis always reads that same copy.
+# Both files are saved with today's date in the file name. The rest of the analysis always reads that same copy.
 
 # Save today's date to use it in the file names
 download_date <- Sys.Date()

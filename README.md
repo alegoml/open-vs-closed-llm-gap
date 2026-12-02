@@ -18,6 +18,7 @@ Epoch updates these files almost every day, so the analysis uses a fixed copy do
 1. Open `open-vs-closed-llm-gap.Rproj` in RStudio, so paths are relative to the project folder.
 2. Run the scripts in `R/` in order:
    - `01_download.R`: downloads the data into `data/raw/`. Only needed to get a newer copy; running it creates new files with that day's date.
+   - `02_explore.R`: initial exploratory data analysis on the 2026-11-24 snapshot (metadata, joins, missing values, benchmark coverage, and two quick plots saved to `figures/`).
 
 ## Structure
 
