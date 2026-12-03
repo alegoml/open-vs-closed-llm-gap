@@ -1,0 +1,6 @@
+step,rows,distinct_models
+1. Raw rows from 9 selected benchmarks,1514,289
+2. After dropping NA score / model_version,1501,289
+3. After keeping valid Open/Closed access & date,1461,273
+"4. After averaging repeated (benchmark, model_version)",1319,273
+"5. Final: best configuration per (benchmark, model_group)",978,273
