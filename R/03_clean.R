@@ -15,7 +15,7 @@ benchmarks_folder <- "data/raw/epoch_benchmark_data_2026-11-24"
 bench_meta <- read_csv(paste0(benchmarks_folder, "/benchmark_metadata.csv"), show_col_types = FALSE)
 model_meta <- read_csv(paste0(benchmarks_folder, "/model_metadata.csv"), show_col_types = FALSE)
 
-# Selected benchmark panel (9 active ECI benchmarks, 3 domains: D25)
+# Selected benchmark panel (9 active ECI benchmarks across 3 domains)
 math_benchmarks <- c(
   "OTIS Mock AIME 2024-2025",
   "MATH level 5",
@@ -73,13 +73,13 @@ scores_raw <- bind_rows(score_list)
 
 # Block 2: join model_metadata and create access, country_group, and date variables.
 
-# Deduplicate model_metadata on model_version before joining (D22, PR6)
+# Deduplicate model_metadata on model_version before joining
 model_meta_unique <- model_meta %>%
   filter(!is.na(model_version)) %>%
   distinct(model_version, .keep_all = TRUE) %>%
   select(model_version, model_group, meta_date = date, country, accessibility)
 
-# Join metadata and recode access (D23), country_group (D24), and date (D29)
+# Join metadata and recode access, country_group, and date
 scores_joined <- scores_raw %>%
   left_join(model_meta_unique, by = "model_version") %>%
   mutate(
@@ -106,15 +106,15 @@ scores_joined <- scores_raw %>%
 
 # Block 3: exclude missing/unlinked rows, average repeated versions, and keep best config.
 
-# Step 1: drop rows without score or model_version (D28)
+# Step 1: drop rows without score or model_version
 scores_step1 <- scores_joined %>%
   filter(!is.na(score), !is.na(model_version))
 
-# Step 2: keep only rows with valid Open/Closed access and model_group (D23, D28)
+# Step 2: keep only rows with valid Open/Closed access and model_group
 scores_step2 <- scores_step1 %>%
   filter(!is.na(access), !is.na(model_group), !is.na(date))
 
-# Step 3: average repeated external rows of the same (benchmark, model_version) (D27)
+# Step 3: average repeated external rows of the same (benchmark, model_version)
 scores_by_version <- scores_step2 %>%
   group_by(
     benchmark, domain, epoch_run, score_ceiling, random_baseline,
@@ -126,7 +126,7 @@ scores_by_version <- scores_step2 %>%
     .groups = "drop"
   )
 
-# Step 4: keep the best configuration per (benchmark, model_group) (D26)
+# Step 4: keep the best configuration per (benchmark, model_group)
 scores_clean <- scores_by_version %>%
   group_by(
     benchmark, domain, epoch_run, score_ceiling, random_baseline,

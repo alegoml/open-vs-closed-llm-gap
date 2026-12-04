@@ -6,9 +6,9 @@ library(dplyr)
 library(lubridate)
 library(ggplot2)
 
-# Block 1: load cleaned data, apply logit (D30) and frontier filter (D31), and build Table 1.
+# Block 1: load cleaned data, apply clipped logit and frontier filter, and build Table 1.
 
-# Read cleaned dataset and compute time in years, clipped logit score (D30), and frontier
+# Read cleaned dataset and compute time in years, clipped logit score, and frontier
 scores <- read_csv("data/processed/scores_clean.csv", show_col_types = FALSE) %>%
   mutate(
     access = factor(access, levels = c("Closed", "Open")),
@@ -22,7 +22,7 @@ scores <- read_csv("data/processed/scores_clean.csv", show_col_types = FALSE) %>
   mutate(frontier_score = cummax(score)) %>%
   ungroup()
 
-# Keep frontier-setting models per (benchmark, access) for RQ1 and RQ2 (D31)
+# Keep frontier-setting models per (benchmark, access) for RQ1 and RQ2
 frontier <- scores %>%
   filter(score == frontier_score)
 
@@ -210,7 +210,7 @@ fig1 <- ggplot(scores_fig1, aes(x = date, y = score, color = access)) +
 
 ggsave("figures/fig1_frontier_over_time.png", fig1, width = 10.5, height = 7.8, dpi = 300, bg = "white")
 
-# Figure 2 (RQ1 + D30): linearized frontier trend on the logit scale across domains
+# Figure 2 (RQ1): linearized frontier trend on the logit scale across domains
 fig2 <- ggplot(frontier, aes(x = date, y = score_logit, color = access)) +
   geom_point(alpha = 0.65, size = 1.9) +
   geom_smooth(method = "lm", se = TRUE, linewidth = 0.9, alpha = 0.15) +
