@@ -1,0 +1,10 @@
+domain,benchmark,epoch_run,score_ceiling,n_total,n_frontier_closed,n_frontier_open,best_closed,best_open,latest_gap_pp,pct_near_ceiling
+Mathematics,OTIS Mock AIME 2024-2025,TRUE,1,205,40,26,1,1,0,26.8
+Mathematics,FrontierMath-Tiers-1-3-v2-Private,TRUE,0.95,94,21,6,0.951,0.782,16.9,9.6
+Mathematics,MATH level 5,TRUE,1,94,15,16,0.981,0.966,1.5,12.8
+Science & Knowledge,GPQA diamond,TRUE,0.97,221,23,24,0.968,0.942,2.6,16.3
+Science & Knowledge,SimpleQA Verified,TRUE,1,94,10,6,0.94,0.622,31.8,0
+Coding,WeirdML,FALSE,1,128,18,12,0.936,0.826,11,0
+Coding,Aider polyglot,FALSE,1,53,11,7,0.88,0.742,13.8,0
+Coding,FrontierCode,FALSE,1,45,7,3,0.546,0.442,10.4,0
+Coding,Terminal Bench,FALSE,1,44,16,6,0.818,0.524,29.4,0

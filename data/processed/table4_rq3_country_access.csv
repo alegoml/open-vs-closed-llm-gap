@@ -1,0 +1,5 @@
+country_group,access,n_frontier,n_models,mean_score,mean_logit,sd_logit
+US,Closed,159,68,0.646,1.037,2.345
+US,Open,54,20,0.407,-0.597,1.847
+China,Closed,38,17,0.639,1.03,2.087
+China,Open,96,41,0.573,0.489,1.735

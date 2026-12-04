@@ -20,6 +20,7 @@ Epoch updates these files almost every day, so the analysis uses a fixed copy do
    - `01_download.R`: downloads the data into `data/raw/`. Only needed to get a newer copy; running it creates new files with that day's date.
    - `02_explore.R`: initial exploratory data analysis on the 2026-11-24 snapshot (metadata, joins, missing values, benchmark coverage, and two quick plots saved to `figures/`).
    - `03_clean.R`: filters the 9-benchmark panel across 3 domains, joins model metadata, resolves duplicates and multiple configurations, and writes `scores_clean.csv` and `cleaning_summary.csv` into `data/processed/`.
+   - `04_analysis.R`: runs the statistical tests for RQ1–RQ3 on the logit-transformed frontier, exports summary tables (`table1_descriptives_benchmark.csv` to `table4_rq3_country_access.csv`) to `data/processed/`, and saves the paper figures (`fig1`–`fig4` and `figS1`) into `figures/`.
 
 ## Structure
 

@@ -1,0 +1,7 @@
+domain,access,n_frontier,mean_score,mean_logit,sd_logit
+Mathematics,Closed,76,0.687,1.548,3.071
+Mathematics,Open,48,0.526,0.157,2.51
+Science & Knowledge,Closed,33,0.723,1.357,1.478
+Science & Knowledge,Open,30,0.663,0.904,1.195
+Coding,Closed,52,0.552,0.251,1.192
+Coding,Open,28,0.44,-0.325,1.049
